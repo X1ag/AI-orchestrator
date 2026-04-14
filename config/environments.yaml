@@ -1,0 +1,21 @@
+environments:
+  - name: "staging"
+    kind: "staging"
+    ssh_user: "deploy"
+    ssh_host: "staging.example.com"
+    ssh_port: 22
+    ssh_key: "~/.ssh/id_ed25519_staging"
+    remote_cwd: "/srv/app"
+    allowlist:
+      - ["git", "fetch", "--all", "--prune"]
+      - ["git", "reset", "--hard", "origin/main"]
+      - ["docker", "compose", "pull"]
+      - ["docker", "compose", "up", "-d"]
+  # Production is declared so that attempts to target it fail fast via
+  # SshAdapter.__post_init__ rather than silently doing nothing.
+  - name: "production"
+    kind: "production"
+    ssh_user: "deploy"
+    ssh_host: "prod.example.com"
+    ssh_port: 22
+    allowlist: []

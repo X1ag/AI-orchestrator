@@ -1,0 +1,21 @@
+checks:
+  - name: "frontend-build"
+    cwd: "frontend"
+    argv: ["npm", "run", "build"]
+    scope: "frontend"
+    timeout_sec: 600
+  - name: "frontend-lint"
+    cwd: "frontend"
+    argv: ["npm", "run", "lint"]
+    scope: "frontend"
+    timeout_sec: 600
+  - name: "backend-build"
+    cwd: "backend"
+    argv: ["go", "build", "./..."]
+    scope: "backend"
+    timeout_sec: 600
+  - name: "backend-test"
+    cwd: "backend"
+    argv: ["go", "test", "./..."]
+    scope: "backend"
+    timeout_sec: 900

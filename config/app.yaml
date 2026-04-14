@@ -1,0 +1,26 @@
+# Orchestrator configuration.
+#
+# repo_root should point at the target product repo. By default we assume
+repo_root: "../../../Projects/"
+artifacts_dir: "artifacts"
+state_db: "artifacts/state.sqlite3"
+max_iterations: 3
+default_branch: "main"
+planner_retries: 1
+reviewer_retries: 1
+# Fail fast when the target repo has uncommitted changes. Keeps per-worker
+# change attribution clean. Tests flip this off and bring their own control.
+require_clean_repo: true
+
+scopes:
+  frontend:
+    - "frontend/**"
+  backend:
+    - "backend/**"
+
+adapters:
+  # Point these at real CLIs (codex / claude) in production. In dev you can
+  # point them at the stub scripts under scripts/.
+  codex_plan: ["python3", "scripts/stub_codex.py", "plan"]
+  codex_review: ["python3", "scripts/stub_codex.py", "review"]
+  claude_worker: ["python3", "scripts/stub_claude.py"]

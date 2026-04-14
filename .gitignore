@@ -1,0 +1,110 @@
+# ---------------------------------------------------------------------------
+# Secrets / credentials — never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+*.envrc
+.envrc
+secrets/
+secret.*
+*.secret
+*.secrets
+credentials.*
+*_credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.gpg
+.netrc
+.aws/
+.gcloud/
+.kube/config
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# Tooling / caches
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.dmypy.json
+dmypy.json
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.cache/
+.hypothesis/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Orchestrator runtime artefacts
+# ---------------------------------------------------------------------------
+# Per-run outputs live under artifacts/run-*/; the folder itself and its
+# .gitkeep stay in git, everything else is generated per run.
+artifacts/run-*/
+artifacts/*.sqlite3
+artifacts/*.sqlite3-journal
+artifacts/*.db
+
+# ---------------------------------------------------------------------------
+# IDE / editor / OS noise
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+logs/
